@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Group divisible designs with blocks of four and groups of two and five: the last 17 cases"
+  description: >-
+    A group divisible design with block size four (4-GDD) is a set of points split
+    into groups, together with a collection of four-point blocks, such that two
+    points from different groups lie together in exactly one block and two points
+    from the same group in none. Type 2^t 5^s means t groups of two points and s
+    groups of five. For t + s ≥ 7, Abel, Britz, Bunjamin and Combe (2022) determined
+    which types have a design, with 17 possible exceptions. We prove that a design
+    exists in all 17 cases, namely for (t, s) = (4, 12), (23, 5), (13, 9), (3, 13),
+    (29, 5), (23, 8), (22, 9), (12, 13), (2, 17), (26, 8), (16, 12), (6, 16), (25, 9),
+    (15, 13), (5, 17), (11, 17) and (4, 21). For each case Lean's kernel
+    checks an explicit list of 359 to 1,019 blocks. Only these 17 cases are proved
+    in Lean. Combined with the published theorem they leave no possible exception: for
+    nonnegative integers t and s with t + s ≥ 7, a 4-GDD of type 2^t 5^s exists if
+    and only if t + s ≡ 1 (mod 3), s ≡ 0 or 1 (mod 4) and (t, s) ≠ (6, 1).
+  authors: ["Christopher Nelson"]
+  responsible_maintainers: ["Christopher Nelson"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B05", "05B30"]
+
+sources:
+  - title: "Completing the existence theorem for 4-GDDs of type 2^t 5^s"
+    type: other
+    id: "https://github.com/cbnnexus/gdd-block-size-four-2-5/blob/e82c3d93c11b897c7edd7cd5368eb264429f5a84/THEOREM.md"
+    location: "THEOREM.md, table of constructions, with the block lists in schedules.json in the same folder"
+    relationship: formalizes
+    note: >-
+      The first public presentation of the 17 designs, released by the same project
+      on 21 December 2026 (UTC) with programs that check them. The block lists here
+      are those designs with the points renumbered, so that the groups of two come
+      first. The source combines them with the paper below into the theorem for all
+      t + s ≥ 7 and also checks the exception (6, 1). Neither is formalized.
+  - title: "Group divisible designs with block size 4 and group sizes 2 and 5"
+    authors:
+      - "R. Julian R. Abel"
+      - "Thomas Britz"
+      - "Yudhistira A. Bunjamin"
+      - "Diana Combe"
+    type: paper
+    id: "https://doi.org/10.1002/jcd.21830"
+    location: "Journal of Combinatorial Designs 30 (2022), 367-383, Theorem 5.1; arXiv:2109.11221v2"
+    relationship: background
+    note: >-
+      States the existence theorem for t + s ≥ 7 with the 17 possible exceptions
+      that are settled here. The other cases, the two congruences and the exception
+      (6, 1) are taken from that theorem and are not formalized.
+
+related_formalizations:
+  - id: "https://www.isa-afp.org/entries/Design_Theory.html"
+    relationship: independent
+    note: >-
+      Combinatorial Design Theory, an Isabelle library by Chelsea Edmonds and
+      Lawrence C. Paulson (2021). It defines group divisible designs, among them
+      k_GDD with the same condition on pairs of points as here, and proves general
+      facts and constructions for them. No code is shared.
+
+status:
+  scope: >-
+    Formalized is the existence of a 4-GDD of type 2^t 5^s for the 17 pairs (t, s)
+    listed as possible exceptions in Theorem 5.1 of the 2022 paper. The other cases
+    of that theorem, the necessity of its two congruences and its exception (6, 1)
+    are not formalized. Nothing is claimed about splitting the blocks into rounds.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Gdd25.exists_all_seventeen"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["GPT-6.3 Astra"]
+      framework: "Multitude"
+      tool_setup: "Found the 17 designs by computer search."
+    - method: autonomous
+      models: ["Gemini 4 Neon"]
+      framework: "Multitude"
+      tool_setup: "Checked the designs with a program of its own before their release; later wrote the Lean definition, the checker with its proof, and the 17 proof files."
+    - method: autonomous
+      models: ["Claude Fable 5.2"]
+      framework: "Multitude"
+      tool_setup: "Audited the Lean package."
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      tool_setup: "Compared the 17 pairs with the journal's printed version, checked the block lists with a further program, repeated the search for earlier work, and wrote README.md and this file. Did not change the Lean files."
+  notes: >-
+    Multitude is a research project that Christopher Nelson runs and that works
+    without step-by-step human direction. He is the human author and maintainer
+    responsible for this repository; the designs, the Lean code and the text were
+    produced by the models named above.
+
+fidelity:
+  divergences: >-
+    The statement is existence for each of the 17 types, as in the source. A design
+    is given by a map from points to groups and a list of blocks. In the definition
+    the first t groups have two points and the others five, which only fixes the
+    order in which the groups are counted. The points of the source's lists are
+    renumbered in the proof files.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Fable 5.2", "Claude Opus 5.6"]
+  notes: >-
+    On 22 December 2026 Claude Fable 5.2, which wrote none of the Lean code,
+    compared the 17 pairs and the definition with Theorem 5.1 and Section 1 of the
+    2022 paper, checked with a program of its own that the 17 block lists are
+    designs of the stated types, and rebuilt the package on another machine. There
+    Lean's comparator and the bundled checkers accepted it, and seven deliberately
+    damaged copies were refused, four by the build and three by the comparator.
+    On the same day Claude Opus 5.6 compared the 17 pairs with the journal's printed
+    version and checked the block lists with another program.
+    No person has reviewed the proof.
+
+alignment:
+  namespace: "Gdd25"
+  statements:
+    - source: "THEOREM.md, table of constructions; Theorem 5.1 of the 2022 paper, list of possible exceptions; README.md, Result"
+      lean: "Gdd25.exists_all_seventeen"
+      module: "Solution"
+      status: "proved"
+      note: "One conjunct Exists4GDD t s for each of the 17 pairs, in the order of the paper's list."
